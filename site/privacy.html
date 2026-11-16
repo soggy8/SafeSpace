@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeSpace privacy policy</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="nav"><a class="brand" href="index.html">SafeSpace</a></header>
+    <main>
+      <section>
+        <h1>Privacy policy</h1>
+        <p>SafeSpace is a parent account plus an optional paired browser. The parent is the account holder and consents for a child profile they create. This policy matches the fields in the project inventory.</p>
+        <h2>Account</h2>
+        <p>We store the parent's email and an argon2id password hash, never the password. We store each child's name as the parent typed it.</p>
+        <h2>Device</h2>
+        <p>A paired browser gets a device token. We store only a SHA-256 hash of that token, plus the last time the browser checked in, the extension version, whether incognito is allowed, and the time zone the browser sends so daily totals land on the right date.</p>
+        <h2>Rules and reports</h2>
+        <p>We store the policy: blocked domains, category presets, the allowlist, the daily limit, quiet hours, whether blur is on, and whether matched words may be shared. The parent PIN is stored as a PBKDF2 hash and salt, never the PIN. Screen time is a local date, a domain, and a number of seconds. A flag event is a category, a severity, a domain, a time, and a client id. The matched word is stored only when the parent turns sharing on, and it is at most 200 characters. Sharing is off by default.</p>
+        <h2>Not collected</h2>
+        <p>We do not collect page text by default, full URLs, or a history beyond per-domain time. Self mode keeps rules and screen time on the device and does not send them.</p>
+        <h2>Retention</h2>
+        <p>Flag events and screen time are deleted after 90 days. Account data stays until the parent deletes the account, which removes child profiles, devices, rules, and reports. A JSON export is available from the account page.</p>
+        <h2>Contact</h2>
+        <p>Questions about this policy go to the address published with the project repository.</p>
+      </section>
+    </main>
+  </body>
+</html>

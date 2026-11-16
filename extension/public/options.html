@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeSpace settings</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="page.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <img src="icons/icon32.png" width="32" height="32" alt="" />
+        <div><p class="eyebrow">This browser</p><h1>SafeSpace settings</h1></div>
+      </header>
+      <p id="lockedNote" class="ink-2"></p>
+      <form id="policy" class="settings-form">
+        <section>
+        <div class="section-title"><span class="mono">01</span><div><h2>Daily limit</h2><p>Choose how much browsing time is available each day.</p></div></div>
+        <label class="field">
+          <span>Minutes per day</span>
+          <input name="dailyLimitMinutes" type="number" min="0" max="1440" value="120" />
+        </label>
+        </section>
+        <section>
+        <div class="section-title"><span class="mono">02</span><div><h2>Sites</h2><p>Enter domains without paths, such as youtube.com.</p></div></div>
+        <label class="field">
+          <span>Domains, separated by commas</span>
+          <input name="blockedSites" type="text" placeholder="youtube.com, reddit.com" />
+        </label>
+        <label class="row"><input name="social" type="checkbox" /> Social</label>
+        <label class="row"><input name="games" type="checkbox" /> Games</label>
+        <label class="row"><input name="video" type="checkbox" /> Video</label>
+        <label class="field">
+          <span>Always allow</span>
+          <input name="allowlist" type="text" placeholder="school.edu" />
+        </label>
+        </section>
+        <section>
+        <div class="section-title"><span class="mono">03</span><div><h2>Quiet hours</h2><p>The browser is off between these times every day.</p></div></div>
+        <div class="row">
+          <label class="field">
+            <span>From</span>
+            <input name="bedtimeStart" type="time" value="21:00" />
+          </label>
+          <label class="field">
+            <span>Until</span>
+            <input name="bedtimeEnd" type="time" value="07:00" />
+          </label>
+        </div>
+        <label class="row"><input name="blur" type="checkbox" checked /> Blur harmful words</label>
+        </section>
+        <button class="btn" type="submit">Save rules</button>
+      </form>
+      <form id="pair" class="settings-form compact-form">
+        <div class="section-title"><span class="mono">04</span><div><h2>Pair with a parent</h2><p>Use the one-time code from the parent dashboard.</p></div></div>
+        <label class="field">
+          <span>6-digit code from the dashboard</span>
+          <input id="pairCode" class="mono" name="code" type="text" inputmode="numeric" maxlength="6" />
+        </label>
+        <button id="pairSubmit" class="btn secondary" type="submit">Pair this browser</button>
+      </form>
+      <form id="pin" class="settings-form compact-form">
+        <div class="section-title"><span class="mono">05</span><div><h2>Parent PIN</h2><p>Temporarily pause rules on a paired browser.</p></div></div>
+        <label class="field">
+          <span>Pause rules for 15 minutes</span>
+          <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="8" />
+        </label>
+        <button id="pinSubmit" class="btn secondary" type="submit">Pause for 15 minutes</button>
+      </form>
+      <p id="message" class="ok" role="status"></p>
+      <p class="site-footer"><a id="support" href="donate.html">Support SafeSpace</a></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

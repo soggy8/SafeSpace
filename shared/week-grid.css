@@ -1,0 +1,68 @@
+.week {
+  display: grid;
+  grid-template-columns: 44px repeat(7, minmax(24px, 1fr));
+  gap: 5px;
+  align-items: stretch;
+}
+
+.week-corner,
+.week-day,
+.week-hour {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.week-day {
+  text-align: center;
+  padding-bottom: 6px;
+  font-weight: 500;
+}
+
+.week-hour {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 4px;
+  height: 20px;
+}
+
+.week-cell {
+  min-height: 20px;
+  border: 0;
+  padding: 0;
+  border-radius: 3px;
+  background-color: var(--highlight-soft);
+  background-image: none;
+  cursor: pointer;
+}
+
+input.week-cell {
+  appearance: none;
+  width: 100%;
+}
+
+.week-cell.blocked,
+.week-cell:checked {
+  background-color: var(--surface);
+  background-image: var(--hatch);
+}
+
+.week-cell.now {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.week-cell:disabled {
+  cursor: default;
+}
+
+.week-row-only {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.week-row-only .week-cell {
+  height: 28px;
+}

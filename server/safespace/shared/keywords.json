@@ -1,0 +1,49 @@
+{
+  "categories": [
+    {
+      "id": "self-harm",
+      "severity": "high",
+      "phrases": ["kill myself", "suicide", "hurt myself", "end my life", "self harm", "cut myself", "i want to die"]
+    },
+    {
+      "id": "violence",
+      "severity": "medium",
+      "phrases": ["kill you", "kill them", "build a bomb", "make a bomb", "shoot up", "murder", "stab you"]
+    },
+    {
+      "id": "hate",
+      "severity": "medium",
+      "phrases": ["hate crime", "genocide", "racial slur", "kill all", "lynch", "inferior race"]
+    },
+    {
+      "id": "profanity",
+      "severity": "low",
+      "phrases": ["fuck you", "shithead", "motherfucker", "asshole", "cunt"]
+    },
+    {
+      "id": "sexual",
+      "severity": "high",
+      "phrases": ["sexual assault", "child porn", "explicit sex"]
+    },
+    {
+      "id": "harassment",
+      "severity": "medium",
+      "phrases": ["i will find you", "dox you", "i will ruin you", "stalk you"]
+    },
+    {
+      "id": "drugs",
+      "severity": "medium",
+      "phrases": ["sell drugs", "cocaine", "heroin", "meth lab", "cook meth"]
+    },
+    {
+      "id": "weapons",
+      "severity": "high",
+      "phrases": ["buy a gun", "illegal gun", "ghost gun", "buy explosives"]
+    },
+    {
+      "id": "bullying",
+      "severity": "medium",
+      "phrases": ["kill yourself", "nobody likes you", "you should die", "go die"]
+    }
+  ]
+}

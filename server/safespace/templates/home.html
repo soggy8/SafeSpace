@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Children{% endblock %}
+{% block body %}
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">Parent dashboard</p>
+    <h1>Your family</h1>
+    <p class="section-intro">Each child has their own browser schedule, site rules, and reports.</p>
+  </div>
+</header>
+{% if not children %}
+<div class="empty-state">
+  <span class="empty-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div><h2>Start with one child</h2><p>Add their name, then SafeSpace will give you a short code for their browser.</p></div>
+</div>
+{% endif %}
+<ul class="child-list">
+  {% for child in children %}
+  <li><a href="{{ url_for('dashboard.child_page', child_id=child.id) }}"><span>{{ child.name }}</span><small>Open rules and reports</small></a></li>
+  {% endfor %}
+</ul>
+<form class="add-child-form" method="post" action="{{ url_for('dashboard.create_child') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <div><h2>Add a child</h2><p class="ink-2">You can pair their browser after this step.</p></div>
+  <label class="field"><span>Child's name</span><input name="name" type="text" maxlength="40" placeholder="First name" required /></label>
+  <button class="btn" type="submit">Add child</button>
+</form>
+{% endblock %}

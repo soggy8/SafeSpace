@@ -1,0 +1,7 @@
+[Unit]
+Description=Dump the SafeSpace Postgres database
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/safespace
+ExecStart=/opt/safespace/deploy/backup.sh

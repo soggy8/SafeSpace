@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block body %}
+<main class="auth">
+  <h1>Create a parent account</h1>
+  <p class="ink-2">You are the account holder. The browser you pair will follow the rules you save here.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label class="field"><span>Email</span><input name="email" type="email" required /></label>
+    <label class="field"><span>Password</span><input name="password" type="password" minlength="10" required /></label>
+    <button class="btn" type="submit">Create account</button>
+  </form>
+</main>
+{% endblock %}

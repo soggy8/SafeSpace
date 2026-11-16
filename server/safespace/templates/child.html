@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}{{ child.name }}{% endblock %}
+{% block body %}
+<header class="page-heading child-heading">
+  <div>
+    <p class="eyebrow">Rules and reports</p>
+    <h1>{{ child.name }}</h1>
+    <p class="section-intro">Set the week here. The paired browser applies changes within five minutes.</p>
+  </div>
+  <div class="allowance">
+    <span>Daily allowance</span>
+    <strong class="mono">{{ policy.dailyLimitMinutes if policy else 120 }}m</strong>
+  </div>
+</header>
+<section class="stats">
+  <div class="stat"><strong class="mono">{{ report.today_minutes }}m</strong><span class="ink-2">Today</span></div>
+  <div class="stat"><strong class="mono">{{ report.device_count }}</strong><span class="ink-2">Devices</span></div>
+  <div class="stat"><strong class="mono">{{ report.flag_count }}</strong><span class="ink-2">Flags this week</span></div>
+</section>
+
+<form class="policy-form" method="post" action="{{ url_for('dashboard.save_policy', child_id=child.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <h2>Quiet hours</h2>
+  <p class="ink-2">Marked hours are off. Open hours stay available.</p>
+  <div class="week week-editor" id="week">
+    <div class="week-corner"></div>
+    {% for day in weekdays %}
+    <div class="week-day">{{ day }}</div>
+    {% endfor %}
+    {% for hour in hours %}
+    <div class="week-hour">{{ "%02d"|format(hour) }}</div>
+    {% for day in weekdays %}
+    <input
+      class="week-cell{% if hour in selected.get(day, []) %} blocked{% endif %}"
+      type="checkbox"
+      name="hours-{{ day }}"
+      value="{{ hour }}"
+      aria-label="{{ day }} {{ "%02d"|format(hour) }}:00"
+      {% if hour in selected.get(day, []) %}checked{% endif %}
+    />
+    {% endfor %}
+    {% endfor %}
+  </div>
+  <label class="field"><span>Daily limit in minutes</span>
+    <input name="dailyLimitMinutes" type="number" min="0" max="1440" value="{{ policy.dailyLimitMinutes if policy else 120 }}" />
+  </label>
+  <label class="field"><span>Blocked sites</span>
+    <input name="blockedSites" type="text" value="{{ policy.blockedSites|join(', ') if policy else '' }}" />
+  </label>
+  <label class="row"><input type="checkbox" name="presets" value="social" {% if policy and 'social' in policy.presets %}checked{% endif %} /> Social</label>
+  <label class="row"><input type="checkbox" name="presets" value="games" {% if policy and 'games' in policy.presets %}checked{% endif %} /> Games</label>
+  <label class="row"><input type="checkbox" name="presets" value="video" {% if policy and 'video' in policy.presets %}checked{% endif %} /> Video</label>
+  <label class="field"><span>Always allow</span>
+    <input name="allowlist" type="text" value="{{ policy.allowlist|join(', ') if policy else '' }}" />
+  </label>
+  <label class="row"><input type="checkbox" name="blur" {% if not policy or policy.blur %}checked{% endif %} /> Blur harmful words</label>
+  <label class="row"><input type="checkbox" name="shareSnippets" {% if policy and policy.shareSnippets %}checked{% endif %} /> Share the matched word with this dashboard</label>
+  <button class="btn" type="submit">Save rules</button>
+</form>
+
+<section id="pairing">
+  <h2>Pair a browser</h2>
+  {% if pairing_code %}
+  {% include "pairing.html" %}
+  {% else %}
+  <p class="ink-2">Create a code, then enter it in SafeSpace on the child's browser.</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('dashboard.pairing', child_id=child.id) }}" hx-post="{{ url_for('dashboard.pairing', child_id=child.id) }}" hx-target="#pairing" hx-swap="innerHTML">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button class="btn secondary" type="submit">New pairing code</button>
+  </form>
+</section>
+
+<section>
+  <h2>Devices</h2>
+  <ul class="events">
+    {% for device in child.devices %}
+    <li>
+      <span class="dot"></span>
+      <span class="mono">{{ device.last_seen_at or "Not yet" }}</span>
+      <span>{% if device.incognito_allowed %}Incognito covered{% else %}Incognito not covered{% endif %}</span>
+      <form method="post" action="{{ url_for('dashboard.revoke', child_id=child.id, device_id=device.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button class="btn secondary" type="submit">Revoke</button>
+      </form>
+    </li>
+    {% else %}
+    <li>No browser is paired yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<form method="post" action="{{ url_for('dashboard.save_pin', child_id=child.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <h2>Parent PIN</h2>
+  <p class="ink-2">The browser asks for this PIN before a pause.</p>
+  <label class="field"><span>4 to 8 digits</span><input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="8" /></label>
+  <button class="btn secondary" type="submit">Save PIN</button>
+</form>
+
+<section>
+  <h2>Screen time</h2>
+  <div class="bars">
+    {% for day in report.days %}
+    <div class="bar-row">
+      <span class="mono">{{ day.date[5:] }}</span>
+      <div class="bar {% if day.today %}today{% endif %}"><span style="width: {{ [day.seconds / 36, 100]|min }}%"></span></div>
+      <span class="mono">{{ (day.seconds // 60) }}m</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Top sites</h2>
+  <ul class="events">
+    {% for row in report.domains %}
+    <li><span class="dot"></span><span class="mono">{{ row.domain }}</span><span></span><span class="mono">{{ (row.seconds // 60) }}m</span></li>
+    {% else %}
+    <li>No screen time yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Flag events</h2>
+  <ul class="events">
+    {% for event in report.flags %}
+    <li>
+      <span class="dot {{ event.severity }}"></span>
+      <span class="mono">{{ event.occurred_at.strftime("%m-%d %H:%M") }}</span>
+      <span>{{ event.category }} on {{ event.domain }}</span>
+      <span>{% if event.snippet %}{{ event.snippet }}{% endif %}</span>
+    </li>
+    {% else %}
+    <li>No flag events this week.</li>
+    {% endfor %}
+  </ul>
+</section>
+<script>
+  document.body.addEventListener("htmx:configRequest", (event) => {
+    const token = document.querySelector('meta[name="csrf-token"]');
+    if (token) event.detail.headers["X-CSRFToken"] = token.content;
+  });
+  const now = new Date();
+  const dayNames = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const day = dayNames[now.getDay()];
+  const hour = now.getHours();
+  document.querySelectorAll(`input[name="hours-${day}"][value="${hour}"]`).forEach((cell) => {
+    cell.classList.add("now");
+  });
+</script>
+{% endblock %}

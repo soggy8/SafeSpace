@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Set up SafeSpace</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="page.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-header onboarding-header">
+        <span class="setup-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div><p class="eyebrow">Set up this browser</p><h1>Who will use SafeSpace here?</h1><p class="section-intro">Choose one. You can pair with a parent later from settings.</p></div>
+      </header>
+      <div id="choice" class="choice-list">
+        <button class="choice" type="button" data-choice="self"><span class="mono">A</span><strong>Just me</strong><small>Rules and screen time stay on this browser</small></button>
+        <button class="choice" type="button" data-choice="parent"><span class="mono">B</span><strong>My child</strong><small>Pair this browser with the parent dashboard</small></button>
+      </div>
+      <form id="self" class="setup-form" hidden>
+        <div><p class="eyebrow">Self mode</p><h2>Set the first rules</h2></div>
+        <label class="field">
+          <span>Daily limit in minutes</span>
+          <input id="limit" type="number" min="0" max="1440" value="120" />
+        </label>
+        <label class="field">
+          <span>Sites to block</span>
+          <input id="sites" type="text" placeholder="youtube.com, reddit.com" />
+        </label>
+        <button class="btn" type="submit">Save rules</button>
+      </form>
+      <form id="pair" class="setup-form" hidden>
+        <div><p class="eyebrow">Parent mode</p><h2>Pair this browser</h2></div>
+        <label class="field">
+          <span>Pairing code</span>
+          <input id="code" class="mono" type="text" inputmode="numeric" maxlength="6" />
+        </label>
+        <button class="btn" type="submit">Pair this browser</button>
+      </form>
+      <p id="message" class="error" role="status"></p>
+    </main>
+    <script src="onboarding.js"></script>
+  </body>
+</html>

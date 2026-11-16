@@ -1,4 +1,6 @@
-# 🛡️ SafeSpace Production Roadmap
+# SafeSpace production roadmap
+
+This note described the hackathon prototype. The current build is the repository root, [AGENTS.md](../AGENTS.md), and the docs in this folder.
 
 > A comprehensive todo list for making SafeSpace production-ready, including research on payment processing for North Macedonia (under 18).
 

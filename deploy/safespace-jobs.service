@@ -1,0 +1,8 @@
+[Unit]
+Description=SafeSpace offline alerts and retention
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/safespace/.env
+ExecStart=/usr/bin/curl -fsS -X POST -H "X-Job-Key: ${SECRET_KEY}" https://app.safespace.example.com/app/jobs/offline
+ExecStart=/usr/bin/curl -fsS -X POST -H "X-Job-Key: ${SECRET_KEY}" https://app.safespace.example.com/app/jobs/retention

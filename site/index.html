@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeSpace</title>
+    <meta name="description" content="SafeSpace blocks sites, ends the day on time, and blurs harmful words. Use it yourself, or pair it with a parent dashboard." />
+    <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/atkinson-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="week-grid.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        SafeSpace
+      </a>
+      <nav>
+        <a href="#pairing">Pairing</a>
+        <a href="#collect">Privacy</a>
+        <a href="donate.html">Donate</a>
+        <a class="btn" href="install.html">Add to Chrome</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A calmer browser for home</p>
+          <h1>Decide when the browser is&nbsp;open</h1>
+          <p class="hero-lede">Set the hours. Choose the sites. SafeSpace applies the rules in Chrome, whether you use it for yourself or manage a child's browser.</p>
+          <div class="open-hours" aria-label="Example allowed browsing time: 7 in the morning until 9 at night">
+            <span>Browser open</span>
+            <strong>07:00–21:00</strong>
+            <small>Mon–Fri</small>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="install.html">Add to Chrome</a>
+            <a class="text-link" href="#pairing">See how pairing works</a>
+          </div>
+          <p class="hero-note">Free, open source, and useful without an account</p>
+        </div>
+        <figure class="planner">
+          <span class="planner-index mono" aria-hidden="true">SS / 7 × 24</span>
+          <figcaption>
+            <span>Family browser hours</span>
+            <span class="mono">This week</span>
+          </figcaption>
+          <div class="week week-editor" id="hero-grid" aria-hidden="true"></div>
+          <div class="planner-key" aria-hidden="true">
+            <span><i class="open-key"></i> Open</span>
+            <span><i class="off-key"></i> Off</span>
+          </div>
+        </figure>
+      </section>
+
+      <section class="section pairing" id="pairing">
+        <header class="section-heading">
+          <p class="eyebrow">Parent mode</p>
+          <h2>From your rules to their browser</h2>
+          <p class="section-intro">Pair once, then edit the schedule from your dashboard. The browser keeps the last rules if the server is unavailable.</p>
+        </header>
+        <ol class="steps">
+          <li><span class="step-number">01</span><div><h3>Create a child</h3><p>Add their name in the parent dashboard and request a six-digit code.</p></div></li>
+          <li><span class="step-number">02</span><div><h3>Pair the browser</h3><p>Enter the code in SafeSpace. It expires after ten minutes and works once.</p></div></li>
+          <li><span class="step-number">03</span><div><h3>Save the week</h3><p>Choose quiet hours, limits, and blocked sites. Changes arrive on the next sync.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="section modes">
+        <header class="section-heading">
+          <p class="eyebrow">Use it your way</p>
+          <h2>One extension, two clear modes</h2>
+        </header>
+        <div class="mode-row">
+          <article>
+            <p class="mode-index mono">A</p>
+            <h3>For yourself</h3>
+            <p>No account. Your daily limit, blocked sites, schedule, and screen time stay in this browser.</p>
+          </article>
+          <article>
+            <p class="mode-index mono">B</p>
+            <h3>For your child</h3>
+            <p>Rules come from the parent dashboard. The browser view is read-only, with a parent PIN for temporary pauses.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section privacy-split" id="collect">
+        <div>
+          <p class="eyebrow">Privacy by default</p>
+          <h2>The server gets less than you might expect</h2>
+          <p class="section-intro">Filtering happens in the browser. Parent mode sends only what the dashboard needs to show rules and reports.</p>
+          <a class="text-link" href="privacy.html">Read the privacy policy</a>
+        </div>
+        <dl class="data-list">
+          <div><dt>Stored in parent mode</dt><dd>Child name, rules, per-domain minutes, flag categories</dd></div>
+          <div><dt>Not collected by default</dt><dd>Page text, full URLs, search terms, private messages</dd></div>
+          <div><dt>Self mode</dt><dd>Rules and screen time remain on the device</dd></div>
+        </dl>
+      </section>
+
+      <section class="section source-note">
+        <p class="eyebrow">Open source</p>
+        <div>
+          <h2>Read it. Run it. Change it.</h2>
+          <p>SafeSpace is free software under the GNU Affero General Public License. You can inspect the code and host the parent dashboard yourself.</p>
+        </div>
+      </section>
+
+      <section class="section faq">
+        <header class="section-heading"><p class="eyebrow">Straight answers</p><h2>Before you install</h2></header>
+        <div class="faq-list">
+          <article><h3>Can my child remove it?</h3><p>Yes. Chrome does not let an extension prevent its own removal. SafeSpace emails the parent after a paired browser has been offline for 24 hours. Managed Chrome profiles can force-install it.</p></article>
+          <article><h3>Does blur send the page away?</h3><p>No. Matching happens on the device. The server receives a category and domain, not the sentence, unless the parent explicitly enables matched words.</p></article>
+          <article><h3>What happens when the server is down?</h3><p>The extension keeps enforcing the last rules it received and sends reports when the connection returns.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="donate.html">Donate</a>
+    </footer>
+    <script src="grid.js"></script>
+  </body>
+</html>

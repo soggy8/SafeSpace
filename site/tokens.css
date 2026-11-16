@@ -1,0 +1,76 @@
+:root {
+  --paper: #f5f6f3;
+  --surface: #ffffff;
+  --surface-2: #eef0ec;
+  --ink: #1c2b36;
+  --ink-2: #4a5a66;
+  --ink-3: #65727d;
+  --line: rgba(28, 43, 54, 0.1);
+  --line-strong: rgba(28, 43, 54, 0.22);
+  --highlight: #f5c842;
+  --highlight-soft: #fbeab0;
+  --ok: #2e7d5b;
+  --warn: #9a5b00;
+  --danger: #b3261e;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 36px;
+  --text-display: 56px;
+  --text-display-lg: 68px;
+  --leading-body: 1.45;
+  --leading-heading: 1.15;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration-feedback: 120ms;
+  --duration-enter: 200ms;
+  --shadow-menu: 0 4px 12px rgba(28, 43, 54, 0.08);
+  --hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(28, 43, 54, 0.12) 3px,
+    rgba(28, 43, 54, 0.12) 4px
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181d;
+    --surface: #192127;
+    --surface-2: #202a31;
+    --ink: #e7ebed;
+    --ink-2: #b3bdc3;
+    --ink-3: #8a959c;
+    --line: rgba(231, 235, 237, 0.1);
+    --line-strong: rgba(231, 235, 237, 0.22);
+    --highlight: #e9c04a;
+    --highlight-soft: rgba(233, 192, 74, 0.18);
+    --ok: #5fb38a;
+    --warn: #e0a44a;
+    --danger: #f07a6f;
+    --shadow-menu: none;
+    --hatch: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 3px,
+      rgba(231, 235, 237, 0.12) 3px,
+      rgba(231, 235, 237, 0.12) 4px
+    );
+  }
+}

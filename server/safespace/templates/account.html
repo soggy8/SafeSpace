@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+{% block body %}
+<header class="page-heading">
+  <div><p class="eyebrow">Manage</p><h1>Account</h1><p class="section-intro mono">{{ current_user.email }}</p></div>
+</header>
+<section class="account-row">
+  <div><h2>Your data</h2><p>Download the account, children, rules, devices, and reports as JSON.</p></div>
+  <a class="btn secondary" href="{{ url_for('dashboard.export_json') }}">Download data</a>
+</section>
+<section class="account-row">
+  <div><h2>Session</h2><p>Sign out of this parent dashboard on this browser.</p></div>
+  <form method="post" action="{{ url_for('dashboard.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button class="btn secondary" type="submit">Sign out</button>
+  </form>
+</section>
+<form class="danger-zone" method="post" action="{{ url_for('dashboard.delete_account') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <h2>Delete account</h2>
+  <p class="ink-2">This removes every child, device, and report.</p>
+  <label class="field"><span>Type your email to confirm</span><input name="email" type="email" required /></label>
+  <button class="btn" type="submit">Delete account</button>
+</form>
+{% endblock %}

@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+copy() {
+  mkdir -p "$(dirname "$2")"
+  cp "$1" "$2"
+}
+copy "$root/shared/tokens.css" "$root/extension/src/shared/tokens.css"
+copy "$root/shared/ui.css" "$root/extension/src/shared/ui.css"
+copy "$root/shared/week-grid.css" "$root/extension/src/shared/week-grid.css"
+copy "$root/shared/fonts.css" "$root/extension/src/shared/fonts.css"
+copy "$root/shared/keywords.json" "$root/extension/src/shared/keywords.json"
+copy "$root/shared/policy.schema.json" "$root/extension/src/shared/policy.schema.json"
+mkdir -p "$root/server/safespace/static/fonts" "$root/site/fonts" "$root/extension/src/shared/fonts"
+cp "$root/shared/fonts/"*.woff2 "$root/server/safespace/static/fonts/"
+cp "$root/shared/fonts/"*.woff2 "$root/site/fonts/"
+cp "$root/shared/fonts/"*.woff2 "$root/extension/src/shared/fonts/"
+cp "$root/shared/fonts/OFL.txt" "$root/server/safespace/static/fonts/OFL.txt"
+cp "$root/shared/fonts/OFL.txt" "$root/site/fonts/OFL.txt"
+copy "$root/shared/tokens.css" "$root/server/safespace/static/tokens.css"
+copy "$root/shared/ui.css" "$root/server/safespace/static/ui.css"
+copy "$root/shared/week-grid.css" "$root/server/safespace/static/week-grid.css"
+copy "$root/shared/fonts.css" "$root/server/safespace/static/fonts.css"
+copy "$root/shared/keywords.json" "$root/server/safespace/shared/keywords.json"
+copy "$root/shared/policy.schema.json" "$root/server/safespace/shared/policy.schema.json"
+copy "$root/shared/tokens.css" "$root/site/tokens.css"
+copy "$root/shared/ui.css" "$root/site/ui.css"
+copy "$root/shared/week-grid.css" "$root/site/week-grid.css"
+copy "$root/shared/fonts.css" "$root/site/fonts.css"
+copy "$root/shared/keywords.json" "$root/site/keywords.json"
+echo "shared files copied"

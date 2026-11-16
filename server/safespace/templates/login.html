@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<main class="auth">
+  <h1>Sign in</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label class="field"><span>Email</span><input name="email" type="email" required /></label>
+    <label class="field"><span>Password</span><input name="password" type="password" required /></label>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="ink-2"><a href="{{ url_for('dashboard.forgot_form') }}">Forgot password</a></p>
+  <p class="ink-2"><a href="{{ url_for('dashboard.signup_form') }}">Create an account</a></p>
+</main>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <title>{% block title %}SafeSpace{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='week-grid.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}" />
+    <script src="{{ url_for('static', filename='htmx.min.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      {% if current_user.is_authenticated %}
+      <aside>
+        <a class="brand" href="{{ url_for('dashboard.home') }}">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          SafeSpace
+        </a>
+        <nav aria-label="Parent dashboard">
+          <span class="nav-label">Children</span>
+          {% for child in current_user.children %}
+          <a class="{% if request.view_args and request.view_args.get('child_id') == child.id %}active{% endif %}" href="{{ url_for('dashboard.child_page', child_id=child.id) }}">{{ child.name }}</a>
+          {% endfor %}
+          <span class="nav-label account-label">Manage</span>
+          <a class="{% if request.endpoint == 'dashboard.account' %}active{% endif %}" href="{{ url_for('dashboard.account') }}">Account</a>
+        </nav>
+        <p class="aside-note">Rules stay active when this dashboard is offline.</p>
+      </aside>
+      {% endif %}
+      <div class="content">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <p class="ok" role="status">{{ messages[0] }}</p>
+        {% endif %}
+        {% endwith %}
+        {% block body %}{% endblock %}
+        <footer class="site-footer">
+          <span>SafeSpace is free and open source</span>
+          <a href="{{ support_url }}">Support the project</a>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

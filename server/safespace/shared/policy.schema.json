@@ -1,0 +1,194 @@
+{
+  "$defs": {
+    "QuietHours": {
+      "properties": {
+        "mon": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Mon",
+          "type": "array"
+        },
+        "tue": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Tue",
+          "type": "array"
+        },
+        "wed": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Wed",
+          "type": "array"
+        },
+        "thu": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Thu",
+          "type": "array"
+        },
+        "fri": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Fri",
+          "type": "array"
+        },
+        "sat": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Sat",
+          "type": "array"
+        },
+        "sun": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TimeRange"
+          },
+          "title": "Sun",
+          "type": "array"
+        }
+      },
+      "title": "QuietHours",
+      "type": "object"
+    },
+    "TimeRange": {
+      "properties": {
+        "start": {
+          "pattern": "^\\d{2}:\\d{2}$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "pattern": "^\\d{2}:\\d{2}$",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "TimeRange",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "timeZone": {
+      "title": "Timezone",
+      "type": "string"
+    },
+    "dailyLimitMinutes": {
+      "maximum": 1440,
+      "minimum": 0,
+      "title": "Dailylimitminutes",
+      "type": "integer"
+    },
+    "blockedSites": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockedsites",
+      "type": "array"
+    },
+    "presets": {
+      "items": {
+        "enum": [
+          "social",
+          "games",
+          "video"
+        ],
+        "type": "string"
+      },
+      "title": "Presets",
+      "type": "array"
+    },
+    "quietHours": {
+      "$ref": "#/$defs/QuietHours"
+    },
+    "blur": {
+      "title": "Blur",
+      "type": "boolean"
+    },
+    "shareSnippets": {
+      "title": "Sharesnippets",
+      "type": "boolean"
+    },
+    "allowlist": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowlist",
+      "type": "array"
+    },
+    "locked": {
+      "title": "Locked",
+      "type": "boolean"
+    },
+    "pinHash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pinhash"
+    },
+    "pinSalt": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pinsalt"
+    },
+    "childName": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Childname"
+    }
+  },
+  "required": [
+    "version",
+    "timeZone",
+    "dailyLimitMinutes",
+    "blockedSites",
+    "presets",
+    "quietHours",
+    "blur",
+    "shareSnippets",
+    "allowlist",
+    "locked"
+  ],
+  "title": "Policy",
+  "type": "object"
+}
